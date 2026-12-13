@@ -64,6 +64,12 @@ void main() {
     expect(
         _paintedPainter(tester).inkColor.computeLuminance(), greaterThan(0.5));
 
+    // Toggle Color-Coded Tajweed on.
+    await tester.tap(find.text('Tajweed'));
+    await tester.pump();
+    await tester.pump();
+    expect(_paintedLayout(tester).pageNumber, 1);
+
     // Jump straight to the last page.
     await tester.ensureVisible(find.text('p604'));
     await tester.pump();

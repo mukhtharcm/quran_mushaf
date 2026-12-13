@@ -58,3 +58,4 @@ export 'src/khatt_layout.dart';
 export 'src/khatt_metrics.dart';
 export 'src/madina_page_data.dart';
 export 'src/mushaf_khatt_page.dart';
+export 'src/tajweed.dart';

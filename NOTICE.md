@@ -37,11 +37,12 @@ It is stored here as plain, uncompressed JSON (the upstream gzip removed) so the
 package can build for every Flutter platform without `dart:io`. Reproduce it with
 `python3 tool/build_madina_pages_asset.py`.
 
-## Justification engine and page geometry (`lib/src/justify/`, `lib/src/khatt_layout.dart`)
+## Justification engine, page geometry, and Tajweed rules (`lib/src/justify/`, `lib/src/khatt_layout.dart`, `lib/src/tajweed.dart`)
 
 A pure-Dart port of DigitalKhatt's kashida justification engine
-(`apps/site-angular/src/app/services/just.service.ts`) and of the printed-page
-geometry and Sajdah overlines that `qurantext.service.ts` defines.
+(`apps/site-angular/src/app/services/just.service.ts`), the printed-page
+geometry and Sajdah overlines defined in `qurantext.service.ts`, and the
+rule-based Tajweed classifier (`apps/site-angular/src/app/services/tajweed.service.ts`).
 
 - Licence: **MIT**, as above
 - Names are kept close to the TypeScript originals so the port stays auditable;

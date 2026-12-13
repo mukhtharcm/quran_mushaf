@@ -1,3 +1,18 @@
+## 0.2.0
+
+* **Color-Coded Tajweed mode** (`tajweedColors: true` on `MushafKhattPage`,
+  `tajweedPalette` on `MushafKhattPage` / `KhattLayoutBuilder.build` /
+  `KhattLayoutKey`) — 0 KB extra assets or data files.
+* Added `TajweedClassifier`, `TajweedRule` (all 8 classic Dar Al-Ma'rifah
+  categories: Ghunnah/Ikhfā'/Iqlāb, Qalqalah, Tafkhīm, Silent letters, and 4
+  Madd lengths), and `TajweedPalette` (`light`, `dark`, `forInk`, `copyWith`) —
+  ported from Digital Khatt's MIT-licensed `tajweed.service.ts` and verified
+  character-for-character across all 604 pages (145,749 tags, 0 mismatches)
+  with zero Arabic shaping drift (`0.0000 px`).
+* Extended `buildJustifiedTextSpan` with optional per-character `colorByIndex`.
+* Added a live **Tajweed** toggle chip to `example/` and a Tajweed showcase
+  screenshot (`doc/screenshots/tajweed.webp`).
+
 ## 0.1.1
 
 * Documentation polish: added high-DPI showcase and Classic 1405H vs Modern

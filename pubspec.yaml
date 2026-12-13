@@ -1,19 +1,21 @@
 name: quran_mushaf
 description: >-
-  100% offline, pure-Flutter 15-line Madani Mushaf vector renderer using Digital
-  Khatt OpenType fonts (Classic 1405H & Modern 1421H) with exact word highlights.
-version: 0.1.1
+  100% offline, pure-Flutter 15-line Madani Mushaf vector renderer (Classic
+  1405H & Modern 1421H) with Color-Coded Tajweed and exact word highlights.
+version: 0.2.0
 repository: https://github.com/mukhtharcm/quran_mushaf
 issue_tracker: https://github.com/mukhtharcm/quran_mushaf/issues
 topics:
   - quran
   - mushaf
+  - tajweed
   - arabic
   - digital-khatt
-  - islamic
 screenshots:
   - description: Light opening frame, Sepia ayah & word highlights, and Dark Surah cartouches.
     path: doc/screenshots/showcase.webp
+  - description: Color-Coded Tajweed mode on Page 2 and Page 3 in Paper and Dark themes.
+    path: doc/screenshots/tajweed.webp
   - description: Side-by-side comparison of Classic 1405H (oldmadina.otf) and Modern 1421H (madina.otf).
     path: doc/screenshots/scripts.webp
 

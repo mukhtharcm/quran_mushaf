@@ -73,14 +73,18 @@ class FlutterTextPainterShaper extends HbShaper {
 /// [spaceExtraByIndex] adds extra advance (in the style's pixels) to the space
 /// character at that UTF-16 index. [features] are [HbFeature] ranges over the
 /// same string; out-of-range or open-ended ranges are clamped to the text.
+/// [colorByIndex] optionally overrides the ink colour of individual characters
+/// (used by Color-Coded Tajweed mode without disturbing cursive shaping).
 TextSpan buildJustifiedTextSpan(
   String text,
   TextStyle style,
   List<HbFeature> features, {
   Map<int, double>? spaceExtraByIndex,
+  Map<int, Color>? colorByIndex,
 }) {
   final hasSpaces = spaceExtraByIndex != null && spaceExtraByIndex.isNotEmpty;
-  if (features.isEmpty && !hasSpaces) {
+  final hasColors = colorByIndex != null && colorByIndex.isNotEmpty;
+  if (features.isEmpty && !hasSpaces && !hasColors) {
     return TextSpan(text: text, style: style);
   }
 
@@ -103,6 +107,7 @@ TextSpan buildJustifiedTextSpan(
   final buffer = StringBuffer();
   List<FontFeature>? runFeatures;
   double? runSpacing;
+  Color? runColor;
 
   bool sameFeatures(List<FontFeature>? a, List<FontFeature>? b) {
     if (a == null && b == null) return true;
@@ -122,6 +127,9 @@ TextSpan buildJustifiedTextSpan(
     if (runSpacing != null && runSpacing != 0) {
       runStyle = runStyle.copyWith(letterSpacing: runSpacing);
     }
+    if (runColor != null) {
+      runStyle = runStyle.copyWith(color: runColor);
+    }
     runs.add(TextSpan(text: buffer.toString(), style: runStyle));
     buffer.clear();
   }
@@ -129,10 +137,14 @@ TextSpan buildJustifiedTextSpan(
   for (var i = 0; i < text.length; i++) {
     final featuresAtChar = perChar[i];
     final spacing = spaceExtraByIndex?[i];
-    if (!sameFeatures(featuresAtChar, runFeatures) || spacing != runSpacing) {
+    final color = colorByIndex?[i];
+    if (!sameFeatures(featuresAtChar, runFeatures) ||
+        spacing != runSpacing ||
+        color != runColor) {
       flush();
       runFeatures = featuresAtChar;
       runSpacing = spacing;
+      runColor = color;
     }
     buffer.write(text[i]);
   }

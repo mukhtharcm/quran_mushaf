@@ -83,6 +83,7 @@ class _MushafReaderAppState extends State<MushafReaderApp> {
 
   MushafScript _script = MushafScript.classic1405h;
   ReaderTheme _theme = ReaderTheme.light;
+  bool _tajweed = false;
   int _page = 1;
 
   @override
@@ -115,8 +116,10 @@ class _MushafReaderAppState extends State<MushafReaderApp> {
               _Toolbar(
                 script: _script,
                 theme: theme,
+                tajweed: _tajweed,
                 onScript: (script) => setState(() => _script = script),
                 onTheme: (nextTheme) => setState(() => _theme = nextTheme),
+                onToggleTajweed: () => setState(() => _tajweed = !_tajweed),
               ),
               Expanded(
                 child: Directionality(
@@ -131,6 +134,7 @@ class _MushafReaderAppState extends State<MushafReaderApp> {
                       pageNumber: index + 1,
                       script: _script,
                       theme: theme,
+                      tajweed: _tajweed,
                     ),
                   ),
                 ),
@@ -150,11 +154,13 @@ class _PageView extends StatelessWidget {
     required this.pageNumber,
     required this.script,
     required this.theme,
+    required this.tajweed,
   });
 
   final int pageNumber;
   final MushafScript script;
   final ReaderTheme theme;
+  final bool tajweed;
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +179,7 @@ class _PageView extends StatelessWidget {
               pageNumber: pageNumber,
               width: width,
               script: script,
+              tajweedColors: tajweed,
               inkColor: theme.ink,
               paperColor: theme.paper,
               accentColor: theme.accent,
@@ -244,14 +251,18 @@ class _Toolbar extends StatelessWidget {
   const _Toolbar({
     required this.script,
     required this.theme,
+    required this.tajweed,
     required this.onScript,
     required this.onTheme,
+    required this.onToggleTajweed,
   });
 
   final MushafScript script;
   final ReaderTheme theme;
+  final bool tajweed;
   final ValueChanged<MushafScript> onScript;
   final ValueChanged<ReaderTheme> onTheme;
+  final VoidCallback onToggleTajweed;
 
   @override
   Widget build(BuildContext context) {
@@ -277,6 +288,13 @@ class _Toolbar extends StatelessWidget {
               theme: theme,
               onTap: () => onTheme(value),
             ),
+          const SizedBox(width: 6),
+          _Chip(
+            label: 'Tajweed',
+            selected: tajweed,
+            theme: theme,
+            onTap: onToggleTajweed,
+          ),
         ],
       ),
     );

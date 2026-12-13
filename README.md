@@ -39,6 +39,10 @@ directly on the letters.
   pages 600–604 at their printed widths, and all 15 Sajdah overlines.
 - **Two print editions** — `MushafScript.classic1405h` (`oldmadina.otf`) and
   `MushafScript.modern1421h` (`madina.otf`), switchable at runtime.
+- **Color-Coded Tajweed (0 KB extra assets)** — rule-based Tajweed colouring
+  (`tajweedColors: true`) covering all 8 Dar Al-Ma'rifah categories (Ghunnah,
+  Qalqalah, Tafkhīm, silent letters, and 4 Madd durations), with auto Light/Dark
+  palettes (`TajweedPalette.light` / `.dark`) and zero Arabic shaping drift.
 - **True kashida justification** — a line-for-line Dart port of DigitalKhatt's
   `just.service.ts`, measured with Flutter's own text stack
   (`FlutterTextPainterShaper`). No FFI, no Wasm, no HarfBuzz build step.
@@ -112,6 +116,29 @@ Directionality(
     ),
   ),
 )
+```
+
+## Color-Coded Tajweed
+
+![Color-Coded Tajweed on Page 2 & Page 3 in Paper and Dark modes](https://raw.githubusercontent.com/mukhtharcm/quran_mushaf/main/doc/screenshots/tajweed.webp)
+
+Pass `tajweedColors: true` to highlight all 8 Tajweed rule categories directly
+from the Uthmani script (**0 KB extra fonts or data files**). The palette adapts
+automatically to light or dark ink via `TajweedPalette.forInk`, or you can pass
+your own `TajweedPalette`:
+
+```dart
+MushafKhattPage(
+  pageNumber: 2,
+  width: width,
+  inkColor: ink,
+  paperColor: paper,
+  tajweedColors: true,
+  // Optional: override any of the 8 rule colours
+  tajweedPalette: TajweedPalette.light.copyWith(
+    ghunnah: const Color(0xFF00A650),
+  ),
+);
 ```
 
 ## Script switching

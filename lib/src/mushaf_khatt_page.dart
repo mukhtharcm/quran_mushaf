@@ -8,6 +8,7 @@ import 'font_loader.dart';
 import 'khatt_layout.dart';
 import 'khatt_metrics.dart';
 import 'madina_page_data.dart';
+import 'tajweed.dart';
 
 /// One ayah to mark on a page.
 @immutable
@@ -136,6 +137,8 @@ class MushafKhattPage extends StatefulWidget {
     required this.width,
     required this.inkColor,
     this.script = MushafScript.classic1405h,
+    this.tajweedColors = false,
+    this.tajweedPalette,
     this.paperColor,
     this.accentColor,
     this.ayahHighlights = const [],
@@ -162,6 +165,16 @@ class MushafKhattPage extends StatefulWidget {
 
   /// Which Digital Khatt Madani print edition to render (`1405H` or `1421H`).
   final MushafScript script;
+
+  /// Whether to colour letters by Tajweed pronunciation rules (Ghunnah,
+  /// Qalqalah, Tafkhīm, silent letters, and Madd lengths).
+  ///
+  /// Uses [tajweedPalette] when provided, otherwise picks
+  /// [TajweedPalette.forInk] automatically from [inkColor].
+  final bool tajweedColors;
+
+  /// Optional custom [TajweedPalette] used when [tajweedColors] is `true`.
+  final TajweedPalette? tajweedPalette;
 
   /// Optional paper behind the text. Null leaves the reader's background.
   final Color? paperColor;
@@ -243,13 +256,19 @@ class MushafKhattPageState extends State<MushafKhattPage> {
     _resolve();
   }
 
+  TajweedPalette? get _activeTajweedPalette => widget.tajweedColors
+      ? (widget.tajweedPalette ?? TajweedPalette.forInk(widget.inkColor))
+      : null;
+
   @override
   void didUpdateWidget(covariant MushafKhattPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.pageNumber != widget.pageNumber ||
         oldWidget.width.roundToDouble() != widget.width.roundToDouble() ||
         oldWidget.inkColor != widget.inkColor ||
-        oldWidget.script != widget.script) {
+        oldWidget.script != widget.script ||
+        oldWidget.tajweedColors != widget.tajweedColors ||
+        oldWidget.tajweedPalette != widget.tajweedPalette) {
       _resolve();
     }
   }
@@ -260,6 +279,7 @@ class MushafKhattPageState extends State<MushafKhattPage> {
         inkColor: widget.inkColor.toARGB32(),
         headerInkColor: widget.inkColor.toARGB32(),
         fontFamily: widget.script.fontFamily,
+        tajweedPalette: _activeTajweedPalette,
       );
 
   /// Resolves the page now when the font and data are already in memory
@@ -322,6 +342,7 @@ class MushafKhattPageState extends State<MushafKhattPage> {
       shaper: shaper,
       spaceWidth: spaceWidth,
       fontFamily: activeScript.fontFamily,
+      tajweedPalette: key.tajweedPalette,
     );
     KhattLayoutCache.instance.put(key, layout);
     _prefetchNeighbours(data, width, key, activeScript);
@@ -354,6 +375,7 @@ class MushafKhattPageState extends State<MushafKhattPage> {
         inkColor: current.inkColor,
         headerInkColor: current.headerInkColor,
         fontFamily: script.fontFamily,
+        tajweedPalette: current.tajweedPalette,
       );
       if (KhattLayoutCache.instance.peek(key) != null) continue;
 
@@ -369,6 +391,7 @@ class MushafKhattPageState extends State<MushafKhattPage> {
             shaper: _shaperFor(script),
             spaceWidth: _spaceWidthFor(script),
             fontFamily: script.fontFamily,
+            tajweedPalette: current.tajweedPalette,
           ),
         );
       });

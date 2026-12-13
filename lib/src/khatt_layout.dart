@@ -11,6 +11,7 @@ import 'justify/line_analyzer.dart';
 import 'justify/types.dart';
 import 'khatt_metrics.dart';
 import 'madina_page_data.dart';
+import 'tajweed.dart';
 
 /// One painted token of a line: a word, or the ayah-end rosette.
 ///
@@ -417,6 +418,7 @@ class KhattLayoutBuilder {
     required FlutterTextPainterShaper shaper,
     required double spaceWidth,
     String fontFamily = DigitalKhattFontLoader.fontFamily,
+    TajweedPalette? tajweedPalette,
   }) {
     final fontSize = KhattPageMetrics.fontSizeFor(pageWidth);
     final lineWidth = KhattPageMetrics.lineWidthFor(pageWidth);
@@ -448,11 +450,16 @@ class KhattLayoutBuilder {
       fontFeatures: const [FontFeature('basm', 1)],
     );
     final naturalSpace = spaceWidth / 1000.0 * fontSize;
+    final pageTajweed =
+        tajweedPalette != null ? TajweedClassifier.classifyPage(page) : null;
 
     final layouts = <KhattLineLayout>[];
 
     for (var index = 0; index < page.lines.length; index++) {
       final line = page.lines[index];
+      final lineTajweed = pageTajweed != null && index < pageTajweed.length
+          ? pageTajweed[index]
+          : null;
       // Add a modest breathing gap below the opening surah banner on pages 1-2.
       final extraTop =
           (page.isOpeningPage && index >= 1) ? normalSlot * 0.45 : 0.0;
@@ -487,10 +494,25 @@ class KhattLayoutBuilder {
         case MadinaLineKind.basmala:
           if (!page.isOpeningPage) {
             // Pages 3-604 use Digital Khatt's calligraphic `basm` feature.
+            final basmalaColors = (tajweedPalette != null &&
+                    lineTajweed != null &&
+                    lineTajweed.isNotEmpty)
+                ? {
+                    for (final entry in lineTajweed.entries)
+                      entry.key: tajweedPalette.colorFor(entry.value),
+                  }
+                : null;
             layouts.add(
               _centeredLine(
                 line: line,
-                span: TextSpan(text: line.text, style: basmalaStyle),
+                span: basmalaColors == null
+                    ? TextSpan(text: line.text, style: basmalaStyle)
+                    : buildJustifiedTextSpan(
+                        line.text,
+                        basmalaStyle,
+                        const [],
+                        colorByIndex: basmalaColors,
+                      ),
                 band: band,
                 padX: padX,
                 lineWidth: lineWidth,
@@ -519,6 +541,8 @@ class KhattLayoutBuilder {
                 words: {
                   for (final word in line.words) word.start: word,
                 },
+                lineTajweed: lineTajweed,
+                tajweedPalette: tajweedPalette,
               ),
             );
           }
@@ -541,6 +565,8 @@ class KhattLayoutBuilder {
               words: {
                 for (final word in line.words) word.start: word,
               },
+              lineTajweed: lineTajweed,
+              tajweedPalette: tajweedPalette,
             ),
           );
       }
@@ -616,6 +642,8 @@ class KhattLayoutBuilder {
     required double slotHeight,
     required Map<int, MadinaWordSpan> words,
     bool forceJustify = false,
+    Map<int, TajweedRule>? lineTajweed,
+    TajweedPalette? tajweedPalette,
   }) {
     final info = analyzeLineForJust(line.text);
     final result = justifyLine(info, shaper, ratio, spaceWidth);
@@ -645,8 +673,26 @@ class KhattLayoutBuilder {
         }
       }
 
+      Map<int, Color>? tokenColors;
+      if (tajweedPalette != null &&
+          lineTajweed != null &&
+          lineTajweed.isNotEmpty) {
+        for (var i = start; i < end; i++) {
+          final rule = lineTajweed[i];
+          if (rule != null) {
+            (tokenColors ??= <int, Color>{})[i - start] =
+                tajweedPalette.colorFor(rule);
+          }
+        }
+      }
+
       final painter = TextPainter(
-        text: buildJustifiedTextSpan(text, style, features),
+        text: buildJustifiedTextSpan(
+          text,
+          style,
+          features,
+          colorByIndex: tokenColors,
+        ),
         textDirection: TextDirection.rtl,
         maxLines: 1,
       )..layout();
@@ -816,6 +862,9 @@ class KhattLayoutKey {
   /// The font family the page was laid out with (i.e. the script).
   final String fontFamily;
 
+  /// Active Tajweed palette, or null when Color-Coded Tajweed is off.
+  final TajweedPalette? tajweedPalette;
+
   /// Creates a cache key.
   const KhattLayoutKey({
     required this.page,
@@ -823,6 +872,7 @@ class KhattLayoutKey {
     required this.inkColor,
     required this.headerInkColor,
     this.fontFamily = DigitalKhattFontLoader.fontFamily,
+    this.tajweedPalette,
   });
 
   @override
@@ -832,11 +882,18 @@ class KhattLayoutKey {
       other.width == width &&
       other.inkColor == inkColor &&
       other.headerInkColor == headerInkColor &&
-      other.fontFamily == fontFamily;
+      other.fontFamily == fontFamily &&
+      other.tajweedPalette == tajweedPalette;
 
   @override
-  int get hashCode =>
-      Object.hash(page, width, inkColor, headerInkColor, fontFamily);
+  int get hashCode => Object.hash(
+        page,
+        width,
+        inkColor,
+        headerInkColor,
+        fontFamily,
+        tajweedPalette,
+      );
 }
 
 /// A small LRU of laid-out pages so swiping the Mushaf never re-justifies.
