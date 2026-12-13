@@ -1,0 +1,32 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub/
+build/
+pubspec.lock
+pubspec_overrides.yaml
+doc/api/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Coverage and test output
+coverage/
+*.lcov
+test/failures/
+tool/qa/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Local scratch
+*.log
+*.tmp
+
+# Rendered QA pages produced by test/mushaf_khatt_page_test.dart
+test/.rendered/

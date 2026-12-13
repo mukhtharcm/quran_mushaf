@@ -1,0 +1,37 @@
+name: mushaf_khatt
+description: >-
+  100% offline, pure-Flutter 15-line Madani Mushaf vector renderer using Digital
+  Khatt OpenType fonts (Classic 1405H & Modern 1421H) with exact word highlights.
+version: 0.1.0
+repository: https://github.com/mukhtharcm/mushaf_khatt
+issue_tracker: https://github.com/mukhtharcm/mushaf_khatt/issues
+topics:
+  - quran
+  - mushaf
+  - arabic
+  - digital-khatt
+  - islamic
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # The OpenType fonts are shipped as plain assets on purpose (never under
+  # `fonts:`): registering multi-megabyte fonts in the engine font registry at
+  # cold start costs launch time even for readers who never open the Mushaf.
+  # `DigitalKhattFontLoader` loads each edition lazily on first use instead.
+  assets:
+    - assets/madina.otf
+    - assets/oldmadina.otf
+    - assets/madina_pages_v1.json
+    - assets/LICENSE.madina_font.txt

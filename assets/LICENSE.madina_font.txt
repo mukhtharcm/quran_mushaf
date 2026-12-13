@@ -1,0 +1,83 @@
+Third-party notices for `mushaf_khatt`
+=====================================
+
+This package redistributes two Digital Khatt OpenType fonts, the 604-page
+Madani Mushaf page text, and a Dart port of Digital Khatt's justification
+engine. All four are third-party works; their licenses are reproduced below.
+The package's own Dart code is MIT licensed (see `LICENSE` and `NOTICE.md`).
+
+
+assets/oldmadina.otf
+--------------------
+DigitalKhatt Old Madina — Classic 1405H Madinah print, Version 0.1
+Copyright (c) 2020-2024 Amine Anane, Copyright (c) 2024 Tarteel Inc.
+Project: https://github.com/DigitalKhatt
+
+Licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
+FAQ: https://openfontlicense.org/ofl-faq/
+
+The font is redistributed unmodified inside this package's asset bundle. It is
+loaded at runtime (lazily, never at cold start) under the family name
+"DigitalKhattOldMadina". The Reserved Font Name is "DigitalKhatt Old Madina";
+any modified version must not use that name.
+
+
+assets/madina.otf
+-----------------
+DigitalKhatt New Madina — Modern 1421H Madinah print, Version 0.1
+Copyright (c) 2020-2024 Amine Anane, Copyright (c) 2024 Tarteel Inc.
+Project: https://github.com/DigitalKhatt
+
+Licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
+FAQ: https://openfontlicense.org/ofl-faq/
+
+The font is redistributed unmodified inside this package's asset bundle. It is
+loaded at runtime (lazily, never at cold start) under the family name
+"DigitalKhattMadina". The Reserved Font Name is "DigitalKhatt New Madina";
+any modified version must not use that name.
+
+
+assets/madina_pages_v1.json
+---------------------------
+The 604-page, 15-line Madani Mushaf page text, derived from
+apps/site-angular/src/app/services/quran_text_madina.ts in
+https://github.com/DigitalKhatt/digitalkhatt-js
+
+Copyright (c) DigitalKhatt contributors. Licensed under the MIT License:
+https://github.com/DigitalKhatt/digitalkhatt-js/blob/main/LICENSE
+
+The asset is stored here uncompressed as plain JSON so the package builds for
+every Flutter platform, the web included, without touching `dart:io`.
+Reproduce it with `python3 tool/build_madina_pages_asset.py`.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+lib/src/justify/
+----------------
+A pure-Dart port of DigitalKhatt's `just.service.ts`
+(`apps/site-angular/src/app/services/just.service.ts`), MIT licensed as above.
+Portions are adapted to Dart conventions (null safety, Dart enums, explicit
+string scans in place of JS regex `d`-flag match indices). The port keeps the
+original names so it stays auditable against the TypeScript source.
+
+The page geometry in `lib/src/khatt_layout.dart` follows DigitalKhatt's
+`qurantext.service.ts` (the exact printed line-width ratios of pages 1-2 and
+600-604, and the 15 Sajdah overlines), also MIT licensed as above.

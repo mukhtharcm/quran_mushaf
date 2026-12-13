@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        run: |
+          flutter pub get
+          (cd example && flutter pub get)
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test example/lib example/test
+
+      - name: Analyze package
+        run: flutter analyze
+
+      - name: Analyze example
+        working-directory: example
+        run: flutter analyze
+
+      - name: Test package
+        run: flutter test -j 1
+
+      - name: Test example
+        working-directory: example
+        run: flutter test
+
+      - name: Assert lib/ has no dart:io (web support)
+        run: |
+          if grep -rn "dart:io" lib/; then
+            echo "::error::lib/ must not import dart:io so the package builds for the web"
+            exit 1
+          fi
+
+      - name: Publish dry-run
+        run: dart pub publish --dry-run
