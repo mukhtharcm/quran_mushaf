@@ -65,6 +65,8 @@ void main() {
         _paintedPainter(tester).inkColor.computeLuminance(), greaterThan(0.5));
 
     // Jump straight to the last page.
+    await tester.ensureVisible(find.text('p604'));
+    await tester.pump();
     await tester.tap(find.text('p604'));
     await tester.pump();
     await tester.pump();

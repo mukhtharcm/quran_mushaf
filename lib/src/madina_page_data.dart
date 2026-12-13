@@ -282,7 +282,15 @@ class MadinaPageData {
   ///
   /// The first call reads the bundled asset; every later call returns the same
   /// future, so a `FutureBuilder` per page costs nothing.
-  static Future<MadinaPageData> instance() => _instance ??= _load();
+  static Future<MadinaPageData> instance() {
+    return _instance ??= _load().then(
+      (data) => data,
+      onError: (Object error, StackTrace stack) {
+        _instance = null;
+        Error.throwWithStackTrace(error, stack);
+      },
+    );
+  }
 
   /// Test hook: drop the decoded data so a suite can reload from the asset.
   @visibleForTesting

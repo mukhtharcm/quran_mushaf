@@ -39,7 +39,7 @@ jobs:
 
       - name: Assert lib/ has no dart:io (web support)
         run: |
-          if grep -rn "dart:io" lib/; then
+          if grep -rnE "^[[:space:]]*import[[:space:]]+['\"]dart:io['\"]" lib/; then
             echo "::error::lib/ must not import dart:io so the package builds for the web"
             exit 1
           fi

@@ -295,7 +295,7 @@ class _Footer extends StatelessWidget {
   final ValueChanged<int> onJump;
   final ReaderTheme theme;
 
-  static const List<int> _jumps = [1, 2, 187, 293, 341, 604];
+  static const List<int> _jumps = [1, 2, 3, 187, 293, 341, 604];
 
   @override
   Widget build(BuildContext context) {
