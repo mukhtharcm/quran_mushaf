@@ -1,17 +1,30 @@
 # quran_mushaf
 
 [![pub package](https://img.shields.io/pub/v/quran_mushaf.svg)](https://pub.dev/packages/quran_mushaf)
+[![pub points](https://img.shields.io/pub/points/quran_mushaf)](https://pub.dev/packages/quran_mushaf/score)
 [![CI](https://github.com/mukhtharcm/quran_mushaf/actions/workflows/ci.yml/badge.svg)](https://github.com/mukhtharcm/quran_mushaf/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A **100% offline, pure-Flutter** renderer for the 15-line Madani Mushaf, drawn
-as vector text from the **Digital Khatt** OpenType fonts — no page images, no
-network, no `dart:io`, and no third-party packages.
+as crisp vector calligraphy from the **Digital Khatt** OpenType fonts — **~1.7 MB
+compressed**, zero page images, zero native dependencies, zero `dart:io`, and
+**Wasm-ready** across all 6 Flutter platforms.
 
-Two calligraphic editions ship with it (Classic 1405H and Modern 1421H), every
-line is justified by a pure-Dart port of Digital Khatt's kashida engine, and
-every word keeps its own exact box, so ayah highlights, word highlights and
-mistake underlines land on the glyphs instead of near them.
+![quran_mushaf showcase: Page 1 Light opening frame, Page 3 Sepia exact ayah & word highlights, Page 604 Dark Surah cartouches](https://raw.githubusercontent.com/mukhtharcm/quran_mushaf/main/doc/screenshots/showcase.webp)
+
+Two calligraphic editions ship inside the package (**Classic 1405H** and
+**Modern 1421H**), every line is justified by a pure-Dart port of Digital
+Khatt's curvilinear kashida engine, and every word keeps its own exact glyph
+bounding box — so ayah bands, recitation tracking, and mistake underlines land
+directly on the letters.
+
+## Why `quran_mushaf`?
+
+| Approach | Bundle / Download | Zoom & HiDPI | Word Highlights | Native Deps | Platforms |
+| --- | --- | --- | --- | --- | --- |
+| **`quran_mushaf`** | **~1.7 MB** *(both editions)* | Crisp vector at any DPI | Exact glyph boxes | **Zero** | Android, iOS, Web (**Wasm**), macOS, Linux, Windows |
+| WebP / PNG page scans | 75–115 MB | Raster (blurs on zoom) | External pixel map | None | All |
+| 604-font QCF packs | 60+ MB *(604 `.ttf` files)* | Vector | Glyph-index map | None | Heavy startup / asset overhead |
 
 > **Credits:** the fonts are **DigitalKhatt New Madina / Old Madina** by
 > [Amine Anane](https://github.com/DigitalKhatt) and **Tarteel Inc.** (SIL OFL
@@ -102,6 +115,8 @@ Directionality(
 ```
 
 ## Script switching
+
+![Classic Madani 1405H (oldmadina.otf) vs Modern Madani 1421H (madina.otf) on Page 187](https://raw.githubusercontent.com/mukhtharcm/quran_mushaf/main/doc/screenshots/scripts.webp)
 
 ```dart
 MushafScript script = MushafScript.classic1405h; // 1405H, bolder, upright

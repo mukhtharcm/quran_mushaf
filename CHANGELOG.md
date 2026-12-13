@@ -1,3 +1,9 @@
+## 0.1.1
+
+* Documentation polish: added high-DPI showcase and Classic 1405H vs Modern
+  1421H comparison screenshots to `README.md` and `pubspec.yaml` (`screenshots:`),
+  plus a comparison table and live pub points badge.
+
 ## 0.1.0
 
 Initial release.
