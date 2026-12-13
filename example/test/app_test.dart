@@ -3,12 +3,12 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mushaf_khatt/mushaf_khatt.dart';
-import 'package:mushaf_khatt_example/main.dart';
+import 'package:quran_mushaf/quran_mushaf.dart';
+import 'package:quran_mushaf_example/main.dart';
 
 /// Verifies the package from the outside: `example/` is an ordinary host app, so
 /// this suite proves the fonts and the page data resolve from a *dependency*
-/// (`packages/mushaf_khatt/assets/...`), not only from the package's own tests.
+/// (`packages/quran_mushaf/assets/...`), not only from the package's own tests.
 ///
 /// The assets are loaded in `setUpAll` on purpose: `rootBundle` needs the test
 /// binding's own event loop, so it cannot be awaited inside `tester.runAsync`.

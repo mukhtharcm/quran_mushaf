@@ -8,7 +8,7 @@ Initial release.
 * Two Digital Khatt print editions, switchable at runtime: Classic 1405H
   (`oldmadina.otf`) and Modern 1421H (`madina.otf`), both SIL OFL 1.1.
 * A line-for-line Dart port of DigitalKhatt's kashida justification engine
-  (`package:mushaf_khatt/justify.dart`), measured through Flutter's own text
+  (`package:quran_mushaf/justify.dart`), measured through Flutter's own text
   stack (`FlutterTextPainterShaper`) — no FFI, no Wasm.
 * Exact per-word geometry: `KhattPageLayout.rectForWord`, `bandsForAyah`,
   `boundsForAyah` and `hitTest`, plus `MushafKhattPageController` for readers.

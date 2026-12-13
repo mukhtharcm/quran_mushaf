@@ -1,7 +1,7 @@
-# mushaf_khatt
+# quran_mushaf
 
-[![pub package](https://img.shields.io/pub/v/mushaf_khatt.svg)](https://pub.dev/packages/mushaf_khatt)
-[![CI](https://github.com/mukhtharcm/mushaf_khatt/actions/workflows/ci.yml/badge.svg)](https://github.com/mukhtharcm/mushaf_khatt/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/quran_mushaf.svg)](https://pub.dev/packages/quran_mushaf)
+[![CI](https://github.com/mukhtharcm/quran_mushaf/actions/workflows/ci.yml/badge.svg)](https://github.com/mukhtharcm/quran_mushaf/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A **100% offline, pure-Flutter** renderer for the 15-line Madani Mushaf, drawn
@@ -42,7 +42,7 @@ mistake underlines land on the glyphs instead of near them.
 ## Installation
 
 ```bash
-flutter pub add mushaf_khatt
+flutter pub add quran_mushaf
 ```
 
 No setup, no permissions, no assets to copy: the fonts and the page data come
@@ -52,7 +52,7 @@ with the package and are bundled automatically.
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:mushaf_khatt/mushaf_khatt.dart';
+import 'package:quran_mushaf/quran_mushaf.dart';
 
 class ReaderPage extends StatelessWidget {
   const ReaderPage({super.key, required this.pageNumber});
@@ -176,7 +176,7 @@ legible against dark paper.
 
 ## Following a recitation (Tilawa)
 
-`mushaf_khatt` is the renderer half of the Tilawa pairing; it has no dependency
+`quran_mushaf` is the renderer half of the Tilawa pairing; it has no dependency
 on it.
 
 ```dart
@@ -235,7 +235,7 @@ IPA, because OpenType outlines compress unusually well.
 | `MushafScript`, `DigitalKhattFontLoader` | The two print editions. |
 | `FlutterTextPainterShaper`, `buildJustifiedTextSpan` | Shaping through Flutter's text stack. |
 
-`package:mushaf_khatt/justify.dart` exposes the justification engine on its own
+`package:quran_mushaf/justify.dart` exposes the justification engine on its own
 (`analyzeLineForJust`, `justifyLine`, `HbShaper`, `HbFeature`, ...) for other
 Arabic layouts and proofing tools.
 

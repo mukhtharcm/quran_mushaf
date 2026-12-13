@@ -1,10 +1,10 @@
-name: mushaf_khatt
+name: quran_mushaf
 description: >-
   100% offline, pure-Flutter 15-line Madani Mushaf vector renderer using Digital
   Khatt OpenType fonts (Classic 1405H & Modern 1421H) with exact word highlights.
 version: 0.1.0
-repository: https://github.com/mukhtharcm/mushaf_khatt
-issue_tracker: https://github.com/mukhtharcm/mushaf_khatt/issues
+repository: https://github.com/mukhtharcm/quran_mushaf
+issue_tracker: https://github.com/mukhtharcm/quran_mushaf/issues
 topics:
   - quran
   - mushaf

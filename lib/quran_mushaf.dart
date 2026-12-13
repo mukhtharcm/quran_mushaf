@@ -9,7 +9,7 @@
 ///
 /// ```dart
 /// import 'package:flutter/material.dart';
-/// import 'package:mushaf_khatt/mushaf_khatt.dart';
+/// import 'package:quran_mushaf/quran_mushaf.dart';
 ///
 /// final double width = MediaQuery.sizeOf(context).width;
 /// MushafKhattPage(
@@ -46,7 +46,7 @@
 /// ```
 ///
 /// For the pure-Dart justification engine on its own, import
-/// `package:mushaf_khatt/justify.dart`.
+/// `package:quran_mushaf/justify.dart`.
 library;
 
 export 'src/flutter_shaper.dart'

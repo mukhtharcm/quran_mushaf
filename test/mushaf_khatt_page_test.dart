@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:mushaf_khatt/mushaf_khatt.dart';
+import 'package:quran_mushaf/quran_mushaf.dart';
 
 /// Where the reviewer can find the rendered pages (git-ignored).
 const String qaDirectory = 'test/.rendered';

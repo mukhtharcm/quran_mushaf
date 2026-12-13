@@ -1,4 +1,4 @@
-Third-party notices for `mushaf_khatt`
+Third-party notices for `quran_mushaf`
 =====================================
 
 This package redistributes two Digital Khatt OpenType fonts, the 604-page

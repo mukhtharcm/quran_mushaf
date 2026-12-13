@@ -1,4 +1,4 @@
-// A minimal, complete Mushaf reader built with `mushaf_khatt`.
+// A minimal, complete Mushaf reader built with `quran_mushaf`.
 //
 // It shows everything the package is for, with no other dependency:
 //   * a 604-page, right-to-left `PageView.builder` (swipe left to read on),
@@ -12,7 +12,7 @@
 // SDK's bundled Material so it builds on every Flutter 3.x.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:mushaf_khatt/mushaf_khatt.dart';
+import 'package:quran_mushaf/quran_mushaf.dart';
 
 void main() => runApp(const MushafReaderApp());
 
@@ -101,7 +101,7 @@ class _MushafReaderAppState extends State<MushafReaderApp> {
     final theme = _theme;
 
     return MaterialApp(
-      title: 'Mushaf Khatt',
+      title: 'Quran Mushaf',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: theme.accent),

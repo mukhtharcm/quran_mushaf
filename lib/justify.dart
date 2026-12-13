@@ -4,7 +4,7 @@
 /// (`qurantext.service.ts` for the geometry), MIT licensed, with no Flutter
 /// dependency at all except for the shaper you supply: [HbShaper] is the only
 /// platform seam, and `FlutterTextPainterShaper` in
-/// `package:mushaf_khatt/mushaf_khatt.dart` implements it on top of Flutter's
+/// `package:quran_mushaf/quran_mushaf.dart` implements it on top of Flutter's
 /// own text stack.
 ///
 /// Import this library only if you want to justify Arabic text yourself, for
@@ -12,8 +12,8 @@
 /// on-screen proofing tools:
 ///
 /// ```dart
-/// import 'package:mushaf_khatt/justify.dart';
-/// import 'package:mushaf_khatt/mushaf_khatt.dart'; // FlutterTextPainterShaper
+/// import 'package:quran_mushaf/justify.dart';
+/// import 'package:quran_mushaf/quran_mushaf.dart'; // FlutterTextPainterShaper
 ///
 /// final shaper = FlutterTextPainterShaper();
 /// final info = analyzeLineForJust(line);

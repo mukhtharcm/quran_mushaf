@@ -14,7 +14,7 @@ enum MushafScript {
     label: 'Classic',
     subtitle: '1405H',
     fontFamily: 'DigitalKhattOldMadina',
-    assetPath: 'packages/mushaf_khatt/assets/oldmadina.otf',
+    assetPath: 'packages/quran_mushaf/assets/oldmadina.otf',
   ),
 
   /// Modern 1421H Madinah print (`madina.otf`): lighter, fluid Naskh strokes.
@@ -23,7 +23,7 @@ enum MushafScript {
     label: 'Modern',
     subtitle: '1421H',
     fontFamily: 'DigitalKhattMadina',
-    assetPath: 'packages/mushaf_khatt/assets/madina.otf',
+    assetPath: 'packages/quran_mushaf/assets/madina.otf',
   );
 
   const MushafScript({
@@ -61,8 +61,8 @@ enum MushafScript {
 /// Loads Digital Khatt Madina fonts on demand into the Flutter engine's font
 /// registry.
 ///
-/// The fonts are bundled as plain assets (`packages/mushaf_khatt/assets/
-/// oldmadina.otf` and `packages/mushaf_khatt/assets/madina.otf`) and are
+/// The fonts are bundled as plain assets (`packages/quran_mushaf/assets/
+/// oldmadina.otf` and `packages/quran_mushaf/assets/madina.otf`) and are
 /// deliberately **not** declared under `fonts:` in `pubspec.yaml`: registering
 /// multi-megabyte OpenType fonts at cold start costs launch time even for
 /// readers who never open the Quran. Each edition loads lazily on first use and
@@ -74,7 +74,7 @@ class DigitalKhattFontLoader {
   static const String fontFamily = 'DigitalKhattOldMadina';
 
   /// Default asset path (Classic 1405H).
-  static const String assetPath = 'packages/mushaf_khatt/assets/oldmadina.otf';
+  static const String assetPath = 'packages/quran_mushaf/assets/oldmadina.otf';
 
   static final Map<MushafScript, Future<void>> _loading = {};
   static final Set<MushafScript> _loaded = {};
@@ -104,14 +104,14 @@ class DigitalKhattFontLoader {
   }
 
   /// Reads a bundled font asset of this package, accepting either the package
-  /// prefixed key (`packages/mushaf_khatt/assets/...`) that a host app resolves
+  /// prefixed key (`packages/quran_mushaf/assets/...`) that a host app resolves
   /// or the bare key (`assets/...`) that the package's own `flutter test`
   /// bundle uses.
   static Future<ByteData> _readAsset(String path) async {
     try {
       return await rootBundle.load(path);
     } catch (_) {
-      final bare = path.replaceFirst('packages/mushaf_khatt/', '');
+      final bare = path.replaceFirst('packages/quran_mushaf/', '');
       if (bare == path) rethrow;
       return rootBundle.load(bare);
     }

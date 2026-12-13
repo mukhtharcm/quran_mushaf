@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mushaf_khatt/mushaf_khatt.dart';
+import 'package:quran_mushaf/quran_mushaf.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mushaf_khatt/justify.dart';
-import 'package:mushaf_khatt/mushaf_khatt.dart';
+import 'package:quran_mushaf/justify.dart';
+import 'package:quran_mushaf/quran_mushaf.dart';
 
 /// Guards the public surface of the package: every exported symbol the README
 /// promises must exist, be importable through the two barrels, and behave.
@@ -21,7 +21,7 @@ void main() {
       for (final script in MushafScript.values) {
         expect(
           script.assetPath,
-          startsWith('packages/mushaf_khatt/assets/'),
+          startsWith('packages/quran_mushaf/assets/'),
           reason: 'a host app resolves package assets under packages/<name>/',
         );
         expect(script.assetPath, endsWith('.otf'));
@@ -44,7 +44,7 @@ void main() {
       expect(MadinaPageData.ayahMark, 0x06DD);
       expect(MadinaPageData.surahHeaderPrefix, 'سُورَةُ');
       expect(MadinaPageData.assetPath, endsWith('madina_pages_v1.json'));
-      expect(MadinaPageData.assetPath, startsWith('packages/mushaf_khatt/'));
+      expect(MadinaPageData.assetPath, startsWith('packages/quran_mushaf/'));
       expect(MadinaPageData.basmalaText, isNotEmpty);
 
       expect(KhattPageMetrics.linesPerPage, 15);

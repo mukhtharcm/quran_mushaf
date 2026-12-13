@@ -230,7 +230,7 @@ class MadinaPage {
 /// and nothing else.
 ///
 /// It is declared as a plain (uncompressed) Flutter asset with the package
-/// prefix (`packages/mushaf_khatt/assets/madina_pages_v1.json`), which lets the
+/// prefix (`packages/quran_mushaf/assets/madina_pages_v1.json`), which lets the
 /// package build for **all** platforms including the web: nothing here touches
 /// `dart:io`. Bundlers still store the asset compressed — a pub tarball, an APK
 /// and an IPA each hold it at roughly 300 KB — so the downloaded app is no
@@ -253,7 +253,7 @@ class MadinaPageData {
 
   /// The bundled page-data asset, as Flutter resolves it for a package asset.
   static const String assetPath =
-      'packages/mushaf_khatt/assets/madina_pages_v1.json';
+      'packages/quran_mushaf/assets/madina_pages_v1.json';
 
   /// The exact standalone Basmala line used by the Madani page data
   /// (Shadda `0651` before Fatha `064E`).
@@ -327,14 +327,14 @@ class MadinaPageData {
   }
 
   /// Reads a bundled asset of this package, accepting either the package
-  /// prefixed key (`packages/mushaf_khatt/assets/...`) that a host app resolves
+  /// prefixed key (`packages/quran_mushaf/assets/...`) that a host app resolves
   /// or the bare key (`assets/...`) that the package's own `flutter test`
   /// bundle uses.
   static Future<String> _readAsset(String path) async {
     try {
       return await rootBundle.loadString(path);
     } catch (_) {
-      final bare = path.replaceFirst('packages/mushaf_khatt/', '');
+      final bare = path.replaceFirst('packages/quran_mushaf/', '');
       if (bare == path) rethrow;
       return rootBundle.loadString(bare);
     }

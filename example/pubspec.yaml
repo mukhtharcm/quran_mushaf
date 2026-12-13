@@ -1,5 +1,5 @@
-name: mushaf_khatt_example
-description: A 604-page RTL Mushaf reader built entirely from the mushaf_khatt package.
+name: quran_mushaf_example
+description: A 604-page RTL Mushaf reader built entirely from the quran_mushaf package.
 publish_to: none
 
 environment:
@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  mushaf_khatt:
+  quran_mushaf:
     path: ../
 
 dev_dependencies:
