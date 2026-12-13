@@ -1,3 +1,13 @@
+## 0.2.1
+
+* **Dark-mode ayah number fix (Classic 1405H):** `oldmadina.otf` draws every
+  ayah-end rosette (`۝١`..`۝٢٨٦`) as an OpenType `COLR` v0 glyph with a
+  hardcoded `#FFFFFF` inner disc and foreground (`0xFFFF`) digits. On dark
+  themes (bright `inkColor`), light digits over that white disc were invisible.
+  `KhattLayoutBuilder` now renders Classic 1405H rosette tokens with crisp dark
+  charcoal ink when `inkColor` is bright, keeping ayah numbers high-contrast in
+  both plain and Tajweed dark modes (Modern 1421H is monochrome and unaffected).
+
 ## 0.2.0
 
 * **Color-Coded Tajweed mode** (`tajweedColors: true` on `MushafKhattPage`,

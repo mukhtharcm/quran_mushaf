@@ -2,7 +2,7 @@ name: quran_mushaf
 description: >-
   100% offline, pure-Flutter 15-line Madani Mushaf vector renderer (Classic
   1405H & Modern 1421H) with Color-Coded Tajweed and exact word highlights.
-version: 0.2.0
+version: 0.2.1
 repository: https://github.com/mukhtharcm/quran_mushaf
 issue_tracker: https://github.com/mukhtharcm/quran_mushaf/issues
 topics:

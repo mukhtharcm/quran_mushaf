@@ -686,10 +686,23 @@ class KhattLayoutBuilder {
         }
       }
 
+      // `oldmadina.otf` encodes every ayah-end rosette (`۝١`..`۝٢٨٦`) as an
+      // OpenType COLR v0 glyph whose inner disc is hardcoded white (`#FFFFFF`
+      // in CPAL), while only the digits use foreground `0xFFFF` (`style.color`).
+      // On dark themes (bright `inkColor`), light digits painted over that white
+      // disc become invisible — switch the rosette token's foreground ink to
+      // crisp dark charcoal so the ayah numbers stay high-contrast.
+      final tokenStyle =
+          style.fontFamily == MushafScript.classic1405h.fontFamily &&
+                  (style.color?.computeLuminance() ?? 0.0) > 0.5 &&
+                  text.contains('\u06DD')
+              ? style.copyWith(color: const Color(0xFF1A1612))
+              : style;
+
       final painter = TextPainter(
         text: buildJustifiedTextSpan(
           text,
-          style,
+          tokenStyle,
           features,
           colorByIndex: tokenColors,
         ),

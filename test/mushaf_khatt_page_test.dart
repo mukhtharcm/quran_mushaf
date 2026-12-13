@@ -401,7 +401,50 @@ void main() {
             ),
           ],
         );
+
+        // Verify Classic 1405H (oldmadina.otf COLR rosette) paints ayah digits
+        // in dark ink on dark themes so they stay visible on the white disc.
+        var rosetteCount = 0;
+        for (final line in layout.lines) {
+          for (final run in line.runs) {
+            final text = line.line.text.substring(run.start, run.end);
+            if (!text.contains('\u06DD')) continue;
+            rosetteCount++;
+            final span = run.painter.text! as TextSpan;
+            expect(
+              span.style!.color!.computeLuminance(),
+              lessThan(0.2),
+              reason: 'dark-mode Classic 1405H rosette digits must be dark ink',
+            );
+          }
+        }
+        expect(rosetteCount, greaterThan(0));
         layout.dispose();
+
+        // Modern 1421H (madina.otf) is monochrome (no COLR white disc), so its
+        // rosette tokens must keep the bright inkColor on dark themes.
+        await DigitalKhattFontLoader.ensureLoaded(MushafScript.modern1421h);
+        final modernShaper = FlutterTextPainterShaper(
+          fontFamily: MushafScript.modern1421h.fontFamily,
+        );
+        final modernLayout = KhattLayoutBuilder.build(
+          page: data.page(3),
+          pageWidth: _pageWidth,
+          inkColor: const Color(0xFFECE3D5),
+          headerInkColor: const Color(0xFFECE3D5),
+          shaper: modernShaper,
+          spaceWidth: modernShaper.measure(' ', const []).toDouble(),
+          fontFamily: MushafScript.modern1421h.fontFamily,
+        );
+        for (final line in modernLayout.lines) {
+          for (final run in line.runs) {
+            final text = line.line.text.substring(run.start, run.end);
+            if (!text.contains('\u06DD')) continue;
+            final span = run.painter.text! as TextSpan;
+            expect(span.style!.color, const Color(0xFFECE3D5));
+          }
+        }
+        modernLayout.dispose();
       });
     });
   });
